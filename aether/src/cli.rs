@@ -178,6 +178,7 @@ MASQUE transport:
                            answers, off nothing. auto (default) sends both, and
                            a scan also tries some gateways without the STUN
                            request and keeps to what answers
+  --wg-opener <mode>    WireGuard opener: auto, stun or off
   --no-quic-v2             leave the QUIC v2 packet out of auto
   --h2-peer <ip:port>      override the peer used for the HTTP/2 transport
   --no-data-check          skip the end-to-end data-plane validation
@@ -522,6 +523,7 @@ Environment variables:
   AETHER_MASQUE_HTTP2              --h2 (1), or --h3 (0)
   AETHER_HANDSHAKE_VIA             --handshake-via
   AETHER_OPENER                    --opener
+  AETHER_WG_OPENER                 --wg-opener
   AETHER_QUIC_V2                   0 for --no-quic-v2
   AETHER_MASQUE_H2_PEER            --h2-peer
   AETHER_MASQUE_NO_DATA_CHECK      --no-data-check, MASQUE side
@@ -743,6 +745,7 @@ pub fn parse_args(args: Vec<String>) -> crate::error::Result<Parsed> {
             "--h3" | "--quic" => set("AETHER_MASQUE_HTTP2", "0"),
             "--handshake-via" => set("AETHER_HANDSHAKE_VIA", next_value!()),
             "--opener" => set("AETHER_OPENER", next_value!()),
+            "--wg-opener" => set("AETHER_WG_OPENER", next_value!()),
             "--no-quic-v2" => set("AETHER_QUIC_V2", "0"),
             "--h2-peer" => set("AETHER_MASQUE_H2_PEER", next_value!()),
             "--masque-sni" => set("AETHER_MASQUE_SNI", next_value!()),

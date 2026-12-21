@@ -537,14 +537,22 @@ pub async fn verify_endpoint_keep_session(
         data_check
     );
 
+
     let (sock, _, detour) = crate::upstream::bind_via_upstream(peer).await?;
 
     let start = Instant::now();
     let deadline = start + timeout;
-
+    
+    // WireGuard pre-handshake opener.
+    let wg_opener = crate::opener::wg_current()?;
+    
+    log::debug!("[wg] using opener: {:?}", wg_opener);
+    
+    wg_opener.send(&sock, peer).await;
+    
     if aethernoize.is_enabled() {
         aethernoize::apply_obfuscation(&sock, peer, aethernoize).await;
-    }
+    }    
 
     let local_secret = StaticSecret::from(private_key);
     let peer_pk = PublicKey::from(peer_public);
